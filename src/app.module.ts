@@ -22,6 +22,7 @@ import { SterilizationModule } from './modules/sterilization/sterilization.modul
         DATABASE_URL: Joi.string().uri().required(),
         JWT_ACCESS_SECRET: Joi.string().min(32).required(),
         JWT_REFRESH_SECRET: Joi.string().min(32).required(),
+        STERILIZATION_CYCLE_HOURS: Joi.number().integer().min(1).default(24),
       }),
     }),
     DatabaseModule,

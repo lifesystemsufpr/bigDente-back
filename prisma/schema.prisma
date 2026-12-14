@@ -69,9 +69,26 @@ model SterilizationUnit {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  history SterilizationStatusHistory[]
+
   @@index([studentId, status])
   @@index([studentId, createdAt])
   @@index([status])
   @@index([expectedSterilizationDeliveryAt])
   @@map("sterilization_units")
+}
+
+model SterilizationStatusHistory {
+  id                 String               @id @default(uuid())
+  unit               SterilizationUnit    @relation(fields: [unitId], references: [id])
+  unitId             String               @map("unit_id")
+  fromStatus         SterilizationStatus? @map("from_status")
+  toStatus           SterilizationStatus  @map("to_status")
+  changedByUserId    Int?                 @map("changed_by_user_id")
+  note               String?
+  expectedDeliveryAt DateTime?            @map("expected_delivery_at")
+  createdAt          DateTime             @default(now()) @map("created_at")
+
+  @@index([unitId, createdAt])
+  @@map("sterilization_status_history")
 }
